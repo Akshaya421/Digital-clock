@@ -1,32 +1,37 @@
+```javascript
+document.addEventListener("DOMContentLoaded", function () {
 
-function displayTime() {
+    function displayTime() {
 
-    let today = new Date();
+        const today = new Date();
 
-    let h = today.getHours();
-    let m = today.getMinutes();
-    let s = today.getSeconds();
+        let hours = today.getHours();
+        let minutes = today.getMinutes();
+        let seconds = today.getSeconds();
 
-    let ampm = h >= 12 ? "PM" : "AM";
+        // Check AM or PM
+        const ampm = hours >= 12 ? "PM" : "AM";
 
-    // Convert to 12-hour format
-    h = h % 12;
-    h = h === 0 ? 12 : h;
+        // Convert 24-hour format to 12-hour format
+        hours = hours % 12 || 12;
 
-    // Add leading zeros
-    h = String(h).padStart(2, '0');
-    m = String(m).padStart(2, '0');
-    s = String(s).padStart(2, '0');
+        // Add leading zeros
+        hours = String(hours).padStart(2, "0");
+        minutes = String(minutes).padStart(2, "0");
+        seconds = String(seconds).padStart(2, "0");
 
-    // Display current time
-    document.getElementById("hour").textContent = h;
-    document.getElementById("minute").textContent = m;
-    document.getElementById("second").textContent = s;
-    document.getElementById("ampm").textContent = ampm;
-}
+        // Display time
+        document.getElementById("hour").textContent = hours;
+        document.getElementById("minute").textContent = minutes;
+        document.getElementById("second").textContent = seconds;
+        document.getElementById("ampm").textContent = ampm;
+    }
 
-// Start the clock
-displayTime();
+    // Display immediately
+    displayTime();
 
-// Update every second
-setInterval(displayTime, 1000);
+    // Update every second
+    setInterval(displayTime, 1000);
+
+});
+```
