@@ -1,4 +1,4 @@
-```javascript
+
 function displayTime() {
 
     let today = new Date();
@@ -30,4 +30,3 @@ displayTime();
 
 // Update every second
 setInterval(displayTime, 1000);
-```
